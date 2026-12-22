@@ -1180,6 +1180,7 @@ Ajoute tes produits au panier et gère tes quantités.
     <button class="filter-btn" onclick="filterGame('brawl', this)">⭐ Brawl Stars</button>
     <button class="filter-btn" onclick="filterGame('royale', this)">👑 Clash Royale</button>
     <button class="filter-btn" onclick="filterGame('lifetime', this)">🛡️ Garanti à vie</button>
+    <button class="filter-btn" onclick="filterGame('social', this)">📲 Follow Réseaux</button>
 </div>
 
 <!-- CLASH OF CLANS -->
@@ -1402,27 +1403,25 @@ Profite de notre offre dédiée au Pass Royale.
 </div>
 </div>
 
-<!-- Catégorie Tier 3 Supercell Creator -->
-<div class="category" id="cat-creator">
-    <h2>
-        <img src="creator-tier3.png" alt="Logo" class="creator-logo">
-        Tier 3 Supercell Creator
-    </h2>
+<div style="display:flex;flex-wrap:wrap;gap:25px;align-items:flex-start;">
+<!-- FOLLOW RÉSEAUX -->
+<div class="category" id="cat-social" style="flex:1 1 300px;">
+    <h2 class="category-title">📲 Follow Réseaux</h2>
     <div class="products">
         <div class="card">
-                        
+            <img src="follow-reseaux.webp" alt="YouTube, Twitch, Instagram, TikTok et Snapchat" width="1200" height="675" loading="lazy" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto 15px;border-radius:8px;">
             <h3>3k Follows Twitch</h3>
             <p>Profite de notre offre dédiée aux follows Twitch.</p>
             <div class="price-row">
-                <div class="price">25 €</div>
-                <button class="add-cart" onclick="addToCart('3k Follows Twitch', 25)">+ Panier</button>
+                <div class="price">20 €</div>
+                <button class="add-cart" onclick="addToCart('3k Follows Twitch', 20)">+ Panier</button>
             </div>
         </div>
     </div>
 </div>
-   
+
 <!-- PASS GARANTI À VIE -->
-    <div class="category" id="cat-lifetime">
+    <div class="category" id="cat-lifetime" style="flex:1 1 300px;">
         <h2 class="category-title">⭐ Pass Garanti à vie</h2>
         <div class="products">
             <div class="card">
@@ -1439,7 +1438,8 @@ Profite de notre offre dédiée au Pass Royale.
                 </div>
             </div>
         </div>
-    </div>    
+    </div>
+</div>
 </section>
 
 <!-- SECTION FAQ -->
@@ -2031,6 +2031,14 @@ function filterGame(category, btn) {
     brawl.classList.remove('hidden');
     royale.classList.remove('hidden');
     if (lifetime) lifetime.classList.remove('hidden');
+
+    const social = document.getElementById('cat-social');
+    social.classList.remove('hidden');
+    if (category === 'social') {
+        [coc, brawl, royale, lifetime].forEach(el => el && el.classList.add('hidden'));
+    } else if (category !== 'all') {
+        social.classList.add('hidden');
+    }
 
     if (category === 'coc') {
         brawl.classList.add('hidden');
